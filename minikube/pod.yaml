@@ -1,0 +1,29 @@
+
+apiVersion: v1
+kind: Pod
+
+metadata:
+  namespace: streaming
+  name: rtmp-server-pod
+  labels:
+    app: rtmp-server
+
+spec:
+  containers:
+    - name: rtmp-server
+      image: bingopriya/rtmp-server:latest
+      imagePullPolicy: Always
+
+      ports:
+        - containerPort: 1935
+          name: rtmp
+          protocol: TCP
+
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "100m"
+        limits:
+          memory: "256Mi"
+          cpu: "500m"
+

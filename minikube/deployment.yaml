@@ -1,0 +1,41 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: rtmp-server
+  namespace: streaming
+  labels:
+    app: rtmp-server
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: rtmp-server
+
+  template:
+    metadata:
+      labels:
+        app: rtmp-server
+
+    spec:
+      containers:
+        - name: rtmp-server
+          image: bingopriya/rtmp-server:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 1935
+              name: rtmp
+              protocol: TCP
+
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+

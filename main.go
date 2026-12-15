@@ -1,4 +1,4 @@
-// Package main contains an example.
+// Package main contains an example..
 package main
 
 import (

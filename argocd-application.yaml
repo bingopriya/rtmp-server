@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rtmp-server
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/bingopriya/rtmp-server.git
+    targetRevision: main
+    path: minikube
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: streaming
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

@@ -24,8 +24,8 @@ WORKDIR /app
 # Copy binary from builder stage
 COPY --from=builder /app/rtmp-server .
 
-# Expose RTMP port
-EXPOSE 1935
+# Expose RTMP and metrics ports
+EXPOSE 1935 8080
 
 # Start Go application
 CMD ["./rtmp-server"]

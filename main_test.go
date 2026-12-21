@@ -17,16 +17,16 @@ func TestHandleMetrics(t *testing.T) {
 			{}: {},
 		},
 	}
-	s.activeConnections.Store(3)
-	s.totalConnections.Store(8)
-	s.totalPublisherSessions.Store(2)
-	s.totalViewerSessions.Store(5)
-	s.totalBytesReceived.Store(1024)
-	s.totalBytesSent.Store(2048)
+	s.metrics.activeConnections.Store(3)
+	s.metrics.totalConnections.Store(8)
+	s.metrics.totalPublisherSessions.Store(2)
+	s.metrics.totalViewerSessions.Store(5)
+	s.metrics.totalBytesReceived.Store(1024)
+	s.metrics.totalBytesSent.Store(2048)
 
 	req := httptest.NewRequest(http.MethodGet, "/metrics", nil)
 	rec := httptest.NewRecorder()
-	s.handleMetrics(rec, req)
+	metricsHandler{server: s}.ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusOK {
 		t.Fatalf("unexpected status: got %d, want %d", rec.Code, http.StatusOK)
@@ -57,7 +57,7 @@ func TestHandleMetricsRejectsNonGet(t *testing.T) {
 	req := httptest.NewRequest(http.MethodPost, "/metrics", nil)
 	rec := httptest.NewRecorder()
 
-	s.handleMetrics(rec, req)
+	metricsHandler{server: s}.ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusMethodNotAllowed {
 		t.Fatalf("unexpected status: got %d, want %d", rec.Code, http.StatusMethodNotAllowed)

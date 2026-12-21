@@ -18,6 +18,9 @@ spec:
         - containerPort: 1935
           name: rtmp
           protocol: TCP
+        - containerPort: 8080
+          name: metrics
+          protocol: TCP
 
       resources:
         requests:
